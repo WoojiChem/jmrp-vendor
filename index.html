@@ -375,7 +375,7 @@ $("aMold").onchange = moldChanged;
 $("fAdd").onsubmit = async (ev) => {
   ev.preventDefault();
   const m = curMold();
-  if (!m || !kind) { say("금형 · 일보를 고르세요.", "err"); return; }
+  if (!m || !kind) { say("금형 · 일보를 선택하세요.", "err"); return; }
   const flow = { flow_dt: $("aDt").value, mold_no: m.mold_no, kind, note: $("aNote").value.trim() || null };
   for (const [key] of FIELDS[kind]) { const el = $("q_" + key); flow[key] = el ? el.value.replace(/,/g, "").trim() : null; }
   $("aBtn").disabled = true;
